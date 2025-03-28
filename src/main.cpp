@@ -172,7 +172,7 @@ int main(void) {
         gfx_SetTextFGColor(255);
         uint8_t offsetX = (GFX_LCD_WIDTH - gfx_GetStringWidth(str)) >> 1;
         gfx_PrintStringXY(str, offsetX, 4);
-// #define PRINT_NAME
+#define PRINT_NAME
 #ifdef PRINT_NAME
         sprintf(str, "Built by Eugene Choi using ASM & C++");
         offsetX = (GFX_LCD_WIDTH - gfx_GetStringWidth(str)) / 2;

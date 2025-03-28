@@ -1,3 +1,6 @@
+MAP_SIZE = 64
+BLOCK_SIZE = 10
+
 from tkinter import *
 from tkinter import ttk
 
@@ -17,13 +20,13 @@ def dragFromBlock(event):
     gridStartY = levelMapGrid.winfo_rooty()
 
     print(str( event.x) + ", " + str( event.y))
-    startX = (event.x_root-gridStartX)//20
-    endX = startX + (event.x//20)
-    startY = (event.y_root - gridStartY)//20
-    endY = startY + (event.y//20)
+    startX = (event.x_root-gridStartX)//BLOCK_SIZE
+    endX = startX + (event.x//BLOCK_SIZE)
+    startY = (event.y_root - gridStartY)//BLOCK_SIZE
+    endY = startY + (event.y//BLOCK_SIZE)
     # for x in range(min(startX, endX), max(startX, endX)+1):
     #     for y in range(min(startY, endY), max(startY, endY)+1):
-    levelMapArr[max(min(startX, 15),0)][max(min(startY, 15),0)]['style'] = currentBlockType[:-15] + str('.TFrame')
+    levelMapArr[max(min(startX, MAP_SIZE-1),0)][max(min(startY, MAP_SIZE-1),0)]['style'] = currentBlockType[:-15] + str('.TFrame')
 
 
 
@@ -44,14 +47,28 @@ def sourceClicked(event):
     print(str(event.widget['style']))
     blockTypeChange(event)
 
+def styleToIndex(style):
+    global spaceTypes
+    a = 0
+    for i in spaceTypes:
+        if(style[:-7] == i):
+            return a
+        a +=1
+    return 0
+
 def styleToChar(style):
-    return style[0].lower()
+    global spaceTypes
+    a = 0
+    for i in spaceTypes:
+        if(style[:-7] == i):
+            return chr(ord('a')+a)
+        a +=1
+    return 'F'
 
 def charToStyle(char):
     global spaceTypes
-    for i in spaceTypes:
-        if(char ==  i[0].lower()):
-            return i + ".TFrame"
+    names = list(spaceTypes.keys())
+    return names[ord(char)-ord('a')] + ".TFrame"
 
 filename = ""
 def saveState(*args):
@@ -60,13 +77,13 @@ def saveState(*args):
     if(filename == ""):
         filename = input("filename: ")
     f = open(filename,"w")
-    for y in range(0,16):
-        for x in range(0,16):
+    for y in range(0,MAP_SIZE):
+        for x in range(0,MAP_SIZE):
             f.write(styleToChar(levelMapArr[x][y]['style']) + " ")
         f.write("\n")
     f.close()
 
-def openFile(*args):
+def openFile(args):
     global levelMapArr
     global filename
     if(isinstance(args,str)):
@@ -74,8 +91,8 @@ def openFile(*args):
     else:
         filename = input("filename: ")
     f = open(filename,"r")
-    for y in range(0,16):
-        for x in range(0,16):
+    for y in range(0,MAP_SIZE):
+        for x in range(0,MAP_SIZE):
             levelMapArr[x][y]['style'] = charToStyle(f.read(2)[0])
         f.read(1)
     f.close()
@@ -131,7 +148,7 @@ def conv_dark_matter(character, quadrant, transposed):
 
     return letters[int(character)-1]
 
-def print_asm_quad(x_lines, y_lines, quadrant):
+def print_asm_quad(out, x_lines, y_lines, quadrant):
     asm_out_str = f"_x_walls_q{quadrant}:\n    db  \""
     for y in range (0,len(x_lines)):
         for x in range(0,len(y_lines)):
@@ -169,64 +186,89 @@ def print_asm_quad(x_lines, y_lines, quadrant):
     asm_out_str += "\n"
     asm_out_str += "\n"
 
-    print(asm_out_str)
+    out.write(asm_out_str)
 
-def asm_walls_conv(x_lines, y_lines):
-    print_asm_quad(x_lines,y_lines, 1)
-    print_asm_quad(x_lines,y_lines, 2)
-    print_asm_quad(x_lines,y_lines, 3)
-    print_asm_quad(x_lines,y_lines, 4)
+def asm_walls_conv(out, x_lines, y_lines):
+    print_asm_quad(out, x_lines,y_lines, 1)
+    print_asm_quad(out, x_lines,y_lines, 2)
+    print_asm_quad(out, x_lines,y_lines, 3)
+    print_asm_quad(out, x_lines,y_lines, 4)
 
 
 def newFile():
     print("newFile")
 
+from tkinter import simpledialog
+
 def exportFile(*args):
+    name = simpledialog.askstring("Input", "Enter export file:")
+    expFile = open(name, "w")
     global levelMapArr
     x_lines = list()
     y_lines = list()
-    x_lines.append(['A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',])
-    for y in range(0,15):
+
+    bookend = ['A']
+    for a in range(1, MAP_SIZE):
+        bookend.insert(0,'A')
+    # x_lines.append(['A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',])
+    x_lines.append(bookend)
+    for y in range(0,MAP_SIZE-1):
         row = list()
-        for x in range(0,16):
+        for x in range(0,MAP_SIZE):
             if(levelMapArr[x][y]['style'] != levelMapArr[x][y+1]['style']):
-                if(levelMapArr[x][y]['style'][:-7] == 'Brick' or levelMapArr[x][y+1]['style'][:-7] == 'Brick'):
-                    row.append('A') # x_lines brick is A
-                elif(levelMapArr[x][y]['style'][:-7] == 'Portrait' or levelMapArr[x][y+1]['style'][:-7] == 'Portrait'):
-                    row.append('C') # x_lines portrait is C
-                elif(levelMapArr[x][y]['style'][:-7] == 'Rock' or levelMapArr[x][y+1]['style'][:-7] == 'Rock'):
-                    row.append('E') # x_lines portrait is C
-                elif(levelMapArr[x][y]['style'][:-7] == 'Door' and levelMapArr[x][y+1]['style'][:-7] == 'Empty' ):
+                if(levelMapArr[x][y]['style'][:-7] == 'Door' and levelMapArr[x][y+1]['style'][:-7] == 'Empty' ):
                     row.append('5')
                 elif(levelMapArr[x][y]['style'][:-7] == 'Empty' and levelMapArr[x][y+1]['style'][:-7] == 'Door' ):
                     row.append('7')
+                else:
+                    row.append(chr(
+                                ord('A')+
+                                   (max(
+                                       styleToIndex(levelMapArr[x][y]['style']),
+                                        styleToIndex(levelMapArr[x][y+1]['style'])
+                                        )
+                                        -1)*2
+                                        )
+                                        )
             else:
                 row.append(' ')
         x_lines.append(row)
-    x_lines.append(['A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',])
+    # x_lines.append(['A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',  'A',])
+    x_lines.append(bookend)
     print(x_lines)
 
-    for y in range(0,16):
+    for y in range(0,MAP_SIZE):
         row = list()
         row.append('B')
-        for x in range(0,15):
+        for x in range(0,MAP_SIZE-1):
             if(levelMapArr[x][y]['style'] != levelMapArr[x+1][y]['style']):
-                if(levelMapArr[x][y]['style'][:-7] == 'Brick' or levelMapArr[x+1][y]['style'][:-7] == 'Brick'):
-                    row.append('B') # y_lines brick is B
-                elif(levelMapArr[x][y]['style'][:-7] == 'Portrait' or levelMapArr[x+1][y]['style'][:-7] == 'Portrait'):
-                    row.append('D') # y_lines portrait is DB
-                elif(levelMapArr[x][y]['style'][:-7] == 'Rock' or levelMapArr[x+1][y]['style'][:-7] == 'Rock'):
-                    row.append('F') # y_lines portrait is D
-                elif(levelMapArr[x][y]['style'][:-7] == 'Empty' and levelMapArr[x+1][y]['style'][:-7] == 'Door' ):
+                if(levelMapArr[x][y]['style'][:-7] == 'Empty' and levelMapArr[x+1][y]['style'][:-7] == 'Door' ):
                     row.append('1')
                 elif(levelMapArr[x][y]['style'][:-7] == 'Door' and levelMapArr[x+1][y]['style'][:-7] == 'Empty' ):
                     row.append('3')
+                else:
+                    # if(levelMapArr[x][y]['style'][:-7] == 'Brick' or levelMapArr[x+1][y]['style'][:-7] == 'Brick'):
+                    #     row.append('B') # y_lines brick is B
+                    # elif(levelMapArr[x][y]['style'][:-7] == 'Portrait' or levelMapArr[x+1][y]['style'][:-7] == 'Portrait'):
+                    #     row.append('D') # y_lines portrait is DB
+                    # elif(levelMapArr[x][y]['style'][:-7] == 'Rock' or levelMapArr[x+1][y]['style'][:-7] == 'Rock'):
+                    #     row.append('F') # y_lines portrait is D
+                    row.append(chr(
+                                ord('B')+
+                                   (max(
+                                       styleToIndex(levelMapArr[x][y]['style']),
+                                        styleToIndex(levelMapArr[x+1][y]['style'])
+                                        )
+                                        -1)*2
+                                        )
+                                        )
             else:
                 row.append(' ')
         row.append('B')
         y_lines.append(row)
     print(y_lines)
-    asm_walls_conv(x_lines, y_lines)
+    asm_walls_conv(expFile, x_lines, y_lines)
+    expFile.close()
 
 def closeFile():
     pass
@@ -243,7 +285,7 @@ menubar.add_cascade(menu=menu_edit, label='Edit')
 
 menu_file.add_command(label='New', command=newFile)
 menu_file.add_command(label='Open...', command=openFile)
-recent_files = {"level1.txt", "hi", "lvl_1_gen.py"}
+recent_files = { "hi", "lvl_1_gen.py","E1M1.map"}
 menu_recent = Menu(menu_file)
 menu_file.add_cascade(menu=menu_recent, label='Open Recent')
 for f in recent_files:
@@ -273,7 +315,13 @@ app.columnconfigure(0, weight=1)
 app.rowconfigure(0, weight=1)
 frame.grid(column=0, row=0, sticky=(N, W, E, S))
 
-spaceTypes = {'Empty' : 'white', 'Brick' : 'red', 'Portrait' : 'pink', 'Rock' : 'yellow', 'Door' : 'gray'}
+spaceTypes = {'Empty' : 'white',
+              'Door' : 'black',
+              'Grey Brick 1' : 'gray87', 'Grey Brick 2' : 'gray69', 'Grey Brick 3' : 'gray42',
+              'Grey Brick Flag' : 'SlateGray2', 'Grey Brick Rick' : 'SlateGray3', 'Grey Brick Sign' : 'SlateGray4',
+              'Blue Brick 1' : 'blue', 'Blue Brick2' : 'navy',
+              'Cell' : 'blue violet', 'Cell Skeleton' : 'dark violet',
+              }
 
 myStyle = ttk.Style()
 for type in spaceTypes:
@@ -286,7 +334,7 @@ currentRow = 0;
 for type in spaceTypes:
     label = ttk.Label(sideBar, text=type)
     label.grid(column=0, row=(currentRow))
-    source = ttk.Frame(sideBar, width=20, height=20, style=type+'.TFrame')
+    source = ttk.Frame(sideBar, width=BLOCK_SIZE, height=BLOCK_SIZE, style=type+'.TFrame')
     source.grid(column=0, row=(currentRow+1))
     source.bind('<ButtonPress-1>', sourceClicked)
     currentRow += 2
@@ -298,10 +346,10 @@ testing = ttk.Frame(frame)
 levelMapGrid = ttk.Frame(frame)
 levelMapGrid.grid(column=1,row=0)
 levelMapArr = list(list())
-for x in range(0,16):
+for x in range(0,MAP_SIZE):
     column = list()
-    for y in range(0,16):
-        column.append(ttk.Frame(levelMapGrid, width=20, height=20, style='Empty.TFrame'))
+    for y in range(0,MAP_SIZE):
+        column.append(ttk.Frame(levelMapGrid, width=BLOCK_SIZE, height=BLOCK_SIZE, style='Empty.TFrame'))
         # if(x == 0 & y == 0):
         column[y].grid(column=x, row=y)
         column[y].bind('<ButtonPress-1>', blockClicked)
@@ -314,8 +362,10 @@ for x in range(0,16):
         text = ttk.Label(column[y],text="a",background="gray")
         text.grid(column=0, row=0, sticky=(N, W, E, S))
         text.grid_configure(padx=5, pady=2)
+        text.grid_remove()
 
-        ttk.Frame()
+        print("x: " + str(x) +" y: " +str(y))
+        # ttk.Frame()
     levelMapArr.append(column)
 
 

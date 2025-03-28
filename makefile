@@ -2,7 +2,7 @@
 # Makefile Options
 # ----------------------------
 
-NAME = DOOM
+NAME = WOLF
 ICON = icon.png
 DESCRIPTION = "CE C Toolchain Demo"
 COMPRESSED = NO
