@@ -1,4 +1,11 @@
+
+assume adl=1
+
+    section .data
+
     public _raycast_q2_xy
+    divs := 17
+    gaps := 16
 
 _raycast_q2_xy:
 ; raycasts a line in a grid
@@ -23,20 +30,24 @@ _raycast_q2_xy:
 
     ; hl += dy*x
     ld  de,(iy+3)       ;  fractional part of x, no need to take 2's complement, flipped across y axis from q1
+    ld  a,e
+    nop ; neg
+
     ld  bc,(iy+12)      ;  dy
     bit 0,b
     jp  nz,.dy_is_one
-    ld  b,e
+    ld  b,a
     mlt bc              ;  dy*x << SHIFT
     ld  c,b
     ld  b,0
     add hl,bc           ;  hl += dy*x
     ; hl += dx*y
     ld  de,(iy+6)       ;  fractional part of y, keep same
+    ld  a,e
     ld  bc,(iy+9)       ;  dx
     bit 0,b
     jp  nz,.dx_is_one
-    ld  b,e
+    ld  b,a
     mlt bc              ;  dx*y
     ld  c,b
     ld  b,0
@@ -49,23 +60,24 @@ _raycast_q2_xy:
     exx
     ld  bc,(iy+3)       ;  x pos
     ld  de,(iy+6)       ;  y_pos
-    ld  iy,_y_walls
-    ld  ix,_x_walls
+    ld  iy,_y_walls_q1
+    ld  ix,_x_walls_q1
     ld  c,b             ;  shifting right by 8 bits
     ld  b,0
     add ix,bc           ;  add offset to x_walls (gaps)
+    nop ; inc bc for some reason
     add iy,bc           ;  add offset to y_walls (dividers) (because if checking y, then it is directly in back)
 
-    ld  c,9             ;  y_walls, 9 dividers
+    ld  c,divs             ;  y_walls, 9 dividers
     ld  b,d
     mlt bc              ;  9*(y offset), no increment
     add iy,bc
-    ld  e,8             ;  x_walls, 8 gaps
+    ld  e,gaps             ;  x_walls, 8 gaps
     inc d
     mlt de              ;  8*(x offset + 1), directly above, so increment by one
     add ix,de
-    ld  bc,8            ;  x_walls increment
-    ld  de,9            ;  y increment
+    ld  bc,gaps            ;  x_walls increment
+    ld  de,divs            ;  y increment
 
     ld  hl,0            ;  h:x  l:y
     exx
@@ -167,7 +179,10 @@ _raycast_q2_xy:
     ; ld  (iy+21),a       ;  wall type
 
     ld  bc,(iy+3)       ;  fractional part of x, must be kept
-    ld  l,c
+    ld  a,c
+    nop ; neg
+
+    ld  l,a
     ld  ix,(iy+15)
     ld  (ix),hl         ;  total change in x
 
@@ -196,13 +211,24 @@ _raycast_q2_xy:
 
 .dx_is_one:
     ld  bc,0
-    ld  c,e
+    ld  c,a
     add hl,bc           ;  hl += y
     jp  .init_D_done
 
 .dy_is_one:             ;  means that dy is 0, can skip
     ld  bc,0
-    ld  c,e             ;  e stores x
+    ld  c,a             ;  e stores x
     add hl,bc           ;  hl += x
     jp  .init_D_done
 
+
+
+
+    extern __idivs
+    extern __imuls
+    extern __idivu
+    extern __imulu
+    extern _x_walls_q1
+    extern _y_walls_q1
+
+    assume adl=1

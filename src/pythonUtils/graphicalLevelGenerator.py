@@ -227,7 +227,7 @@ def exportFile(*args):
                                        styleToIndex(levelMapArr[x][y]['style']),
                                         styleToIndex(levelMapArr[x][y+1]['style'])
                                         )
-                                        -1)*2
+                                        -2)*2
                                         )
                                         )
             else:
@@ -259,7 +259,7 @@ def exportFile(*args):
                                        styleToIndex(levelMapArr[x][y]['style']),
                                         styleToIndex(levelMapArr[x+1][y]['style'])
                                         )
-                                        -1)*2
+                                        -2)*2
                                         )
                                         )
             else:
@@ -317,9 +317,13 @@ frame.grid(column=0, row=0, sticky=(N, W, E, S))
 
 spaceTypes = {'Empty' : 'white',
               'Door' : 'black',
+              #AB                         CD                         EF
               'Grey Brick 1' : 'gray87', 'Grey Brick 2' : 'gray69', 'Grey Brick 3' : 'gray42',
+              #GH                                IJ                                KL
               'Grey Brick Flag' : 'SlateGray2', 'Grey Brick Rick' : 'SlateGray3', 'Grey Brick Sign' : 'SlateGray4',
+              #MN                       OP
               'Blue Brick 1' : 'blue', 'Blue Brick2' : 'navy',
+              #QR                      ST
               'Cell' : 'blue violet', 'Cell Skeleton' : 'dark violet',
               }
 

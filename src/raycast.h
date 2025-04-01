@@ -18,6 +18,9 @@ struct HitInfo {
 void raycast_asm(fixed playerX, fixed playerY, fixed rayX, fixed rayY, int *distX, int *distY, uint8_t *texCoord,
                  char *texType, void *x_walls_ptr, int flipTexCoord);
 
+void raycast_q2_xy(fixed playerX, fixed playerY, fixed rayX, fixed rayY, int *distX, int *distY);
+void raycast_q1_xy(fixed playerX, fixed playerY, fixed rayX, fixed rayY, int *distX, int *distY);
+
 void x_walls_q1();
 void y_walls_q1();
 void y_walls_transposed_q1();
@@ -46,15 +49,26 @@ void raycast(fixed playerX, fixed playerY, fixed rayX, fixed rayY, int *distX, i
     if (rayY > 0) {
         if (rayX > 0) {
             if (rayX > rayY) {
-                raycast_asm(playerX, playerY, rayX, rayY, distX, distY, texCoord, texType, (void *)&x_walls_q1, false);
+                // raycast_asm(playerX, playerY, rayX, rayY, distX, distY, texCoord, texType, (void *)&x_walls_q1,
+                // false);
+
+                raycast_q1_xy(playerX, playerY, (rayX), rayY, distX, distY);
+                *texCoord = 0;
+                *texType = 'A';
+
             } else {
                 raycast_asm(playerY, playerX, rayY, rayX, distY, distX, texCoord, texType,
                             (void *)&y_walls_transposed_q1, false);
             }
         } else {
             if (-1 * rayX > rayY) {
-                raycast_asm((MAP_SIZE << SHIFT) - playerX, playerY, -1 * (rayX), rayY, distX, distY, texCoord, texType,
-                            (void *)&x_walls_q2, true);
+                // raycast_asm(playerX, playerY, -1 * (rayX), rayY, distX, distY, texCoord, texType, (void
+                // *)&x_walls_q1,
+                //             true);
+                raycast_q2_xy(playerX, playerY, -1 * (rayX), rayY, distX, distY);
+                *texCoord = 0;
+                *texType = 'A';
+
             } else {
                 raycast_asm(playerY, (MAP_SIZE << SHIFT) - playerX, rayY, -1 * (rayX), distY, distX, texCoord, texType,
                             (void *)&y_walls_transposed_q2, true);
