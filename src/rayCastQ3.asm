@@ -1,0 +1,239 @@
+
+assume adl=1
+
+    section .data
+
+    public _raycast_q3_xy
+    divs := 17
+    gaps := 16
+
+_raycast_q3_xy:
+; raycasts a line in a grid
+; Arguments:
+;    // technically arg0: return address
+;    arg1: position x coordinate
+;    arg2: position y coordinate
+;    arg3: ray x component (dx)
+;    arg4: ray y component (dy)
+;    arg5: pointer to distX
+;    arg6: pointer to distY
+; Returns:
+;  None
+    di                  ;  disables interrupts, these use alternate register set, which this needs
+
+    ld  iy,0
+    add iy,sp
+
+    push ix             ;  needs to be preserved
+
+    ld  hl,0
+
+    ; hl += dy*x
+    ld  a,(iy+3)        ;  fractional part of x, no need to take 2's complement, flipped across y axis from q1
+    scf
+    ccf
+
+    ld  de,(iy+12)      ;  dy
+    bit 0,d
+    jp  nz,.dy_is_one
+    ld  d,a
+    mlt de              ;  dy*x << SHIFT
+    ld  e,d
+    ld  d,0
+    add hl,de           ;  hl += dy*x
+    ; hl += dx*y
+    ld  a,(iy+6)       ;  fractional part of y,
+    cpl
+    cp  a,1
+
+
+    ld  de,(iy+9)       ;  dx
+    
+    jp  c,.y_is_one
+    bit 0,d
+    jp  nz,.dx_is_one
+    ld  d,a
+    mlt de              ;  dx*y
+    ld  e,d
+    ld  d,0
+.y_is_one:
+    add hl,de           ;  hl += dx*y
+
+.init_D_done:           ;  hl is D
+    ld  bc,(iy+9)       ;  bc is dx
+    ld  de,(iy+12)      ;  de is dy
+
+    exx
+    ld  bc,(iy+3)       ;  x pos
+    ld  de,(iy+6)       ;  y_pos
+    ld  iy,_y_walls_q1
+    ld  ix,_x_walls_q1
+    ld  c,b             ;  shifting right by 8 bits
+    ld  b,0
+    add ix,bc           ;  add offset to x_walls (gaps)
+    nop ; inc bc for some reason
+    add iy,bc           ;  add offset to y_walls (dividers) (because if checking y, then it is directly in back)
+
+    ld  c,divs             ;  y_walls, 9 dividers
+    ld  b,d
+    mlt bc              ;  9*(y offset), no increment
+    add iy,bc
+    ld  e,gaps             ;  x_walls, 8 gaps
+    nop
+    mlt de              ;  8*(x offset + 1), directly above, so increment by one
+    add ix,de
+    ld  bc,-1*gaps            ;  x_walls increment
+    ld  de,-1*divs            ;  y increment
+
+    ld  hl,0            ;  h:x  l:y
+    exx
+
+    and a,a             ;  reset carry flag
+    sbc hl,bc           ;  hl = -dx + dy*x + dx*y
+
+    jp  p,.inc_y_start  ;  must check top and side above
+    ; check side (y lines)
+    exx
+    ld  a,(iy)          ;  retrieve side byte
+    bit 6,a             ;  letter/space?
+    jp  nz,.hit_y
+    dec iy              ;  move left 1
+    dec ix              ;  move left 1
+    inc h               ;  just counting total displacement
+    exx
+    jp  .loop
+
+.inc_y_start:
+    and a,a
+    sbc hl,bc           ;  if D > 0:  D -= dx
+    exx
+    ld  a,(ix)          ;  check x walls(above)
+    bit 6,a
+    jp  nz,.hit_x
+    add ix,bc           ;  + 8 (go up one row)
+    inc l               ;  go up
+    
+    add iy,de           ;  + 9 (go up one row)
+    ld  a,(iy)          ;  check y-aligned walls
+    bit 6,a
+    jp  nz,.hit_y
+
+    dec ix
+    dec iy
+    inc h               ;  increment x, go sideways
+    exx
+    jp  .loop
+
+.loop:
+    and a,a
+    adc hl,de           ;  D += dy
+    jp  p,.inc_y_start
+    ; check side (y lines)
+    exx
+    ld  a,(iy)          ;  check side
+    bit 6,a
+    jp  nz,.hit_y
+
+    dec iy
+    dec ix
+    inc h               ;  increment x
+    exx
+    jp  .loop
+
+
+.hit_x:                 ;  hit at horizontal wall
+    ;  h is x increase
+    ;  l is y increase
+    ld  iy,3
+    add iy,sp
+
+    ld  bc,(iy+6)       ;  fractional part of y, below, so no invert
+    ld  a,c
+    nop ;neg
+    ld  h,l             ;  total increase in y grid lines
+    ld  l,a
+    ld  ix,(iy+18)
+    ld  (ix),hl         ;  total change in y
+
+    add hl,hl           ;  *2, or shift left
+    add hl,hl           ;  #2
+    add hl,hl           ;  #3
+    add hl,hl           ;  #4
+    add hl,hl           ;  #5
+    add hl,hl           ;  #6
+    add hl,hl           ;  #7
+    add hl,hl           ;  #8  (8 bits shifted left)
+
+    ld  bc,(iy+12)      ;  dy
+    call __idivu        ;  hl = (total change in y << SHIFT)/(dy),   <- scale factor
+    ld  bc,(iy+9)       ;  dx
+    call __imulu        ;  hl = total change in y << SHIFT
+    ld  bc,100h         ;  256
+    call __idivu        ;  essentially >> SHIFT
+    ; hl now contains total change in x
+    ld  ix,(iy+15)
+    ld  (ix),hl         ;  total change in x
+
+    ei
+    pop ix
+    ret
+.hit_y:                 ;  hit at vertical wall
+    ; h is total accumulated x increase
+    ld  iy,3
+    add iy,sp
+    ; ld  (iy+21),a       ;  wall type
+
+    ld  bc,(iy+3)       ;  fractional part of x, must be kept
+    ld  a,c
+    nop ; neg
+
+    ld  l,a
+    ld  ix,(iy+15)
+    ld  (ix),hl         ;  total change in x
+
+    add hl,hl           ;  *2, or shift left
+    add hl,hl           ;  #2
+    add hl,hl           ;  #3
+    add hl,hl           ;  #4
+    add hl,hl           ;  #5
+    add hl,hl           ;  #6
+    add hl,hl           ;  #7
+    add hl,hl           ;  #8  (8 bits shifted left)
+
+    ld  bc,(iy+9)       ;  dx
+    call __idivu        ;  hl = (total change in x << SHIFT)/(dx),   <- scale factor
+    ld  bc,(iy+12)      ;  dy
+    call __imulu        ;  hl = total change in y << SHIFT
+    ld  bc,100h         ;  256
+    call __idivu        ;  essentially >> SHIFT
+    ; hl now contains total change in y
+    ld  ix,(iy+18)
+    ld  (ix),hl         ;  total change in y
+
+    ei
+    pop ix
+    ret
+
+.dx_is_one:
+    ld  bc,0
+    ld  c,a
+    add hl,bc           ;  hl += y
+    jp  .init_D_done
+
+.dy_is_one:             ;  means that dy is 0, can skip
+    ld  bc,0
+    ld  c,a             ;  e stores x
+    add hl,bc           ;  hl += x
+    jp  .init_D_done
+
+
+
+
+    extern __idivs
+    extern __imuls
+    extern __idivu
+    extern __imulu
+    extern _x_walls_q1
+    extern _y_walls_q1
+
+    assume adl=1

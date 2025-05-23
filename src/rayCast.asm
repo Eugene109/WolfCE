@@ -6,18 +6,18 @@
     public _y_walls_q1
     public _x_walls_transposed_q1
     public _y_walls_transposed_q1
-    public _x_walls_q2
-    public _y_walls_q2
-    public _x_walls_transposed_q2
-    public _y_walls_transposed_q2
-    public _x_walls_q3
-    public _y_walls_q3
-    public _x_walls_transposed_q3
-    public _y_walls_transposed_q3
-    public _x_walls_q4
-    public _y_walls_q4
-    public _x_walls_transposed_q4
-    public _y_walls_transposed_q4
+    ; public _x_walls_q2
+    ; public _y_walls_q2
+    ; public _x_walls_transposed_q2
+    ; public _y_walls_transposed_q2
+    ; public _x_walls_q3
+    ; public _y_walls_q3
+    ; public _x_walls_transposed_q3
+    ; public _y_walls_transposed_q3
+    ; public _x_walls_q4
+    ; public _y_walls_q4
+    ; public _x_walls_transposed_q4
+    ; public _y_walls_transposed_q4
 
     divs := 17
     gaps := 16
@@ -34,40 +34,40 @@ _x_walls_transposed_q1:
 
 
 
-_x_walls_q2:
-    db  "AAAAAAAAAAAAAAAA   ACA AA A ACA   A      AC    A  A A A A  A   A  A  AAC A A   A A  A ACA A    A     A   A  AdA  ACA   A  A A A   A   C    A     AA  AA A  A    A   d A A A AdA A  A A   A AA A  A    A AAA      A     AA  C  A  AAA  A    C A      AAAAAAAAA   AAAAAAAAAAAAAAAA"
-_y_walls_q2:
-    db  "B   DD       DD BB  B  BB BDDB  BBB DD  BB   BB  DBB  BBB  BB a   BBB B B  DD BBB  DBBB   BB  B  B  BBBB        B  BB BB DDB  BB  BB  BBB   B DDB  a   BBBB BBB   B BB  BBB  BBBBBB B  BB BBB     BBB B   BBB B   B  B     BBBB    BB   DD B BB   B        B  BB               B"
-_y_walls_transposed_q2:
-    db  "BBBBBBBBBBBBBBBB     BB  B B B    D B  D    B    BDB   D BB     D  BB  BBBB   B D  B B   BB      BB  B  D B BB   BB D  BD BB B     BD  BB BB     B B B   B BB    D  B B   B      DBdB  BdB B D   BB BB B B   D  D     B   B   B D     B   B  B   BDBDB BBB BB   BBBBBBBBBBBBBBBB"
-_x_walls_transposed_q2:
-    db  "A         AA    AA    A A A  AAA AA AAA  CAA    A AAA     A   A  A AAC A A    a    AAAA  A A  A A   AAA  AAA  CAA A AAAAA  CC A     A AAAA A A   AA AA AAA A A A    AA  AAAAC  A A  A A  AAA  AA   AA A CCAAAA    AA  AA   AAAC    a   a   A AAA    AA  AA A  AA AAAA          A"
+; _x_walls_q2:
+;     db  "AAAAAAAAAAAAAAAA   ACA AA A ACA   A      AC    A  A A A A  A   A  A  AAC A A   A A  A ACA A    A     A   A  AdA  ACA   A  A A A   A   C    A     AA  AA A  A    A   d A A A AdA A  A A   A AA A  A    A AAA      A     AA  C  A  AAA  A    C A      AAAAAAAAA   AAAAAAAAAAAAAAAA"
+; _y_walls_q2:
+;     db  "B   DD       DD BB  B  BB BDDB  BBB DD  BB   BB  DBB  BBB  BB a   BBB B B  DD BBB  DBBB   BB  B  B  BBBB        B  BB BB DDB  BB  BB  BBB   B DDB  a   BBBB BBB   B BB  BBB  BBBBBB B  BB BBB     BBB B   BBB B   B  B     BBBB    BB   DD B BB   B        B  BB               B"
+; _y_walls_transposed_q2:
+;     db  "BBBBBBBBBBBBBBBB     BB  B B B    D B  D    B    BDB   D BB     D  BB  BBBB   B D  B B   BB      BB  B  D B BB   BB D  BD BB B     BD  BB BB     B B B   B BB    D  B B   B      DBdB  BdB B D   BB BB B B   D  D     B   B   B D     B   B  B   BDBDB BBB BB   BBBBBBBBBBBBBBBB"
+; _x_walls_transposed_q2:
+;     db  "A         AA    AA    A A A  AAA AA AAA  CAA    A AAA     A   A  A AAC A A    a    AAAA  A A  A A   AAA  AAA  CAA A AAAAA  CC A     A AAAA A A   AA AA AAA A A A    AA  AAAAC  A A  A A  AAA  AA   AA A CCAAAA    AA  AA   AAAC    a   a   A AAA    AA  AA A  AA AAAA          A"
 
 
 
 
-_x_walls_q3:
-    db  "AAAAAAAAAAAAAAAA    AAAAAAAAA    AAA  A    C A   A     AA  C  A  A    A AAA     A  AdA   A AAdA A     A A A A A  AA  AA A  A      A   C    A     ACA   A  A AdA      A   A  A A  A  A ACA A    A  A  AAC A A   A  A A A A  A   A  A      AC    A   ACA AA A ACA AAAAAAAAAAAAAAAA"
-_y_walls_q3:
-    db  "B               BB   B        B  BBB    BB   DD B BB B   B  B     BBBB     BBB B   BBB  BBBBBB B  BB BBB BBB   B BB  BBB   B DDB  a   BBB DDB  BB  BB  BBBB        B  BB BBB   BB  B  B  BBB B B  DD BBB  DBB  BBB  BB a   BBB DD  BB   BB  DBB  B  BB BDDB  BBB   DD       DD B"
-_y_walls_transposed_q3:
-    db  "BBBBBBBBBBBBBBBB  B B B  BB        B    D  B D       BB D   BDB  B   BBBB  BB  D     BB   B B  D  BB B D  B  BB   B BB DB  D BB     BB BB  DB      BB B   B B B      B   B B  D   D B BdB  BdBD   D   B B BB BB  B   B   B     D  B  B   B     D   BB BBB BDBDB BBBBBBBBBBBBBBBB"
-_x_walls_transposed_q3:
-    db  "A    AA         AA AAA  A A A    AA A    AAC  AAA AA A  A   A     AAAA   a     A A CAAA   A A  A A  AAAAA A AAC  AAA  AAA A     A CC  AAAA AA AA   A A AAAA  AA    A A A AAA  A A  A A  CAAAACC A AA   AA  AAA   AA  AA    AAA A  a   a     CAA  A AA  AA    AAA          AAAA A"
+; _x_walls_q3:
+;     db  "AAAAAAAAAAAAAAAA    AAAAAAAAA    AAA  A    C A   A     AA  C  A  A    A AAA     A  AdA   A AAdA A     A A A A A  AA  AA A  A      A   C    A     ACA   A  A AdA      A   A  A A  A  A ACA A    A  A  AAC A A   A  A A A A  A   A  A      AC    A   ACA AA A ACA AAAAAAAAAAAAAAAA"
+; _y_walls_q3:
+;     db  "B               BB   B        B  BBB    BB   DD B BB B   B  B     BBBB     BBB B   BBB  BBBBBB B  BB BBB BBB   B BB  BBB   B DDB  a   BBB DDB  BB  BB  BBBB        B  BB BBB   BB  B  B  BBB B B  DD BBB  DBB  BBB  BB a   BBB DD  BB   BB  DBB  B  BB BDDB  BBB   DD       DD B"
+; _y_walls_transposed_q3:
+;     db  "BBBBBBBBBBBBBBBB  B B B  BB        B    D  B D       BB D   BDB  B   BBBB  BB  D     BB   B B  D  BB B D  B  BB   B BB DB  D BB     BB BB  DB      BB B   B B B      B   B B  D   D B BdB  BdBD   D   B B BB BB  B   B   B     D  B  B   B     D   BB BBB BDBDB BBBBBBBBBBBBBBBB"
+; _x_walls_transposed_q3:
+;     db  "A    AA         AA AAA  A A A    AA A    AAC  AAA AA A  A   A     AAAA   a     A A CAAA   A A  A A  AAAAA A AAC  AAA  AAA A     A CC  AAAA AA AA   A A AAAA  AA    A A A AAA  A A  A A  CAAAACC A AA   AA  AAA   AA  AA    AAA A  a   a     CAA  A AA  AA    AAA          AAAA A"
 
 
 
 
-_x_walls_q4:
-    db  "AAAAAAAAAAAAAAAA   AAAAAAAAA      A C    A  AAA  A  C  AA     A      AAA A    A  AdAA A   AdA  A A A A A A     A    A  A AA  AA     A    C   A   AdA A  A   ACA  A A  A   A     A    A ACA A  A A   A A CAA  A  A   A  A A A A  A    CA      A   ACA A AA ACA   AAAAAAAAAAAAAAAA"
-_y_walls_q4:
-    db  "B               BB  B        B   BB B DD   BB    BBBB     B  B   B BBB   B BBB     BBB BB  B BBBBBB  BBB  BB B   BBB BBBB  a   BDD B   BBB  BB  BB  BDD BB BB  B        BBBB  B  B  BB   BBBD  BBB DD  B B BBB  a  BB  BBB  BBD  BB   BB  DD BBB  BDDB BB  B  BB DD       DD   B"
-_y_walls_transposed_q4:
-    db  "BBBBBBBBBBBBBBBB   BB BBB BDBDB   B  B   B     D B   B   B     D  D   BdB BBdBB   D B B B  B BD      B   B B  D    BB B   B B B     BB BB  DB     B BB DB  D BB   BB B D  B  BB      BB   B B  D B   BBBB  BB  D     BB D   BDB    B    D  B D    B B B  BB     BBBBBBBBBBBBBBBB"
-_x_walls_transposed_q4:
-    db  "A          AAAA AA  A AA  AA    AAA A  a   a     CAAA   AA  AA    AAAACC A AA   AA  AAA  A A  A A  CAAAA  AA    A A A AAA AA AA   A A AAAA A     A CC  AAAAA A AAC  AAA  AAA   A A  A A  AAAA   a     A A CAA A  A   A     AAA A    AAC  AAA AA AAA  A A A    AA    AA         A"
+; _x_walls_q4:
+;     db  "AAAAAAAAAAAAAAAA   AAAAAAAAA      A C    A  AAA  A  C  AA     A      AAA A    A  AdAA A   AdA  A A A A A A     A    A  A AA  AA     A    C   A   AdA A  A   ACA  A A  A   A     A    A ACA A  A A   A A CAA  A  A   A  A A A A  A    CA      A   ACA A AA ACA   AAAAAAAAAAAAAAAA"
+; _y_walls_q4:
+;     db  "B               BB  B        B   BB B DD   BB    BBBB     B  B   B BBB   B BBB     BBB BB  B BBBBBB  BBB  BB B   BBB BBBB  a   BDD B   BBB  BB  BB  BDD BB BB  B        BBBB  B  B  BB   BBBD  BBB DD  B B BBB  a  BB  BBB  BBD  BB   BB  DD BBB  BDDB BB  B  BB DD       DD   B"
+; _y_walls_transposed_q4:
+;     db  "BBBBBBBBBBBBBBBB   BB BBB BDBDB   B  B   B     D B   B   B     D  D   BdB BBdBB   D B B B  B BD      B   B B  D    BB B   B B B     BB BB  DB     B BB DB  D BB   BB B D  B  BB      BB   B B  D B   BBBB  BB  D     BB D   BDB    B    D  B D    B B B  BB     BBBBBBBBBBBBBBBB"
+; _x_walls_transposed_q4:
+;     db  "A          AAAA AA  A AA  AA    AAA A  a   a     CAAA   AA  AA    AAAACC A AA   AA  AAA  A A  A A  CAAAA  AA    A A A AAA AA AA   A A AAAA A     A CC  AAAAA A AAC  AAA  AAA   A A  A A  AAAA   a     A A CAA A  A   A     AAA A    AAC  AAA AA AAA  A A A    AA    AA         A"
 
-
+    public _door_states
 _door_states:
     db $00,$00,$00,$00,$00,$00
     public _set_door_state
@@ -149,8 +149,9 @@ _raycast_asm:
 
     ; hl += dy*x
     ld  a,(iy+3)        ;  fractional part of x, must take 2's complement
-    cpl                 ;  two's complement
-    add a,1             ;  set cary flag
+
+    neg  ; scf, nop
+    ccf
 
     ld  de,(iy+12)      ;  dy
     jp  c,.x_is_one     ;  carry/overflow, aka 256
@@ -163,14 +164,20 @@ _raycast_asm:
 .x_is_one:
     add hl,de           ;  hl += dy*x
     ; hl += dx*y
-    ld  a,(iy+6)       ;  fractional part of y, keep same
+    ld  a,(iy+6)       ;  fractional part of y,
+    scf
+    nop
+    ccf
     ld  de,(iy+9)       ;  dx
+
+    jp  c,.y_is_one
     bit 0,d
     jp  nz,.dx_is_one
     ld  d,a
     mlt de              ;  dx*y
     ld  e,d
     ld  d,0
+.y_is_one:
     add hl,de           ;  hl += dx*y
 
 .init_D_done:           ;  hl is D
@@ -211,11 +218,11 @@ _raycast_asm:
     ; check side (y lines)
     exx
     ld  a,(iy)          ;  retrieve side byte
-    bit 6,a             ;  letter/space?
+    cp  a,' '           ;  letter/space?
     jp  nz,.hit_y
     inc iy              ;  move right 1
     inc ix              ;  move right 1
-    inc h               ;  increment x
+    inc h               ;  just counting total displacement
     exx
     jp  .loop
 
@@ -224,14 +231,14 @@ _raycast_asm:
     sbc hl,bc           ;  if D > 0:  D -= dx
     exx
     ld  a,(ix)          ;  check x walls(above)
-    bit 6,a
+    cp  a,' '           ;  letter/space?
     jp  nz,.hit_x
     add ix,bc           ;  + gaps (go up one row)
     inc l               ;  go up
     
     add iy,de           ;  + divs (go up one row)
     ld  a,(iy)          ;  check y-aligned walls
-    bit 6,a
+    cp  a,' '           ;  letter/space?
     jp  nz,.hit_y
 .main_loop_continue:
 
@@ -249,7 +256,7 @@ _raycast_asm:
     ; check side (y lines)
     exx
     ld  a,(iy)          ;  check side
-    bit 6,a
+    cp  a,' '           ;  letter/space?
     jp  nz,.hit_y
 
     inc iy
@@ -262,8 +269,8 @@ _raycast_asm:
 .hit_x:                 ;  hit at horizontal wall
     ;  h is x increase
     ;  l is y increase
-    bit 5,a             ;  1 at bit 5 means lowercase letter (>= 97)
-    jp  nz,.dark_matter_x_wall
+    cp  a,'a'           ;  lowercase means door
+    jp  p,.dark_matter_x_wall
 
     ld  iy,3
     add iy,sp
@@ -272,9 +279,8 @@ _raycast_asm:
 
     ld  bc,(iy+6)       ;  fractional part of y, must be inverted +1 (2's complement)
     ld  a,c
-    ; neg
-    cpl
-    add a,1
+    neg  ; scf, nop
+    ccf
 .hit_x_jumpInLate:
     ld  bc,0
     adc hl,bc           ;  add carry to l
@@ -283,35 +289,17 @@ _raycast_asm:
     ld  ix,(iy+18)
     ld  (ix),hl         ;  total change in y
 
-    add hl,hl           ;  *2, or shift left
-    add hl,hl           ;  #2
-    add hl,hl           ;  #3
-    add hl,hl           ;  #4
-    add hl,hl           ;  #5
-    add hl,hl           ;  #6
-    add hl,hl           ;  #7
-    add hl,hl           ;  #8  (8 bits shifted left)
-
-    ld  bc,(iy+12)      ;  dy
-    call __idivu        ;  hl = (total change in y << SHIFT)/(dy),   <- scale factor
     ld  bc,(iy+9)       ;  dx
     call __imulu        ;  hl = total change in y << SHIFT
-    ;  >> SHIFT
-    push hl
-    ld  hl, 2
-    add hl, sp
-    ld  a,(hl)
-    pop hl
-    ld  de,0
-    ld  e,h
-    ld  d,a
+    ld  bc,(iy+12)      ;  dy
+    call __idivu        ;  hl = (total change in y << SHIFT)/(dy),   <- scale factor
 
-    ; de now contains total change in x
+    ; hl now contains total change in x
     ld  ix,(iy+15)
-    ld  (ix),de         ;  total change in x
+    ld  (ix),hl         ;  total change in x
     ld  bc,(iy+3)       ;  x position
-    ld  a,c
-    add a,e
+    ld  a,l
+    add a,c
     
     bit 0,(iy+30)
     jp  z, .hit_keepTexCoord
@@ -326,8 +314,8 @@ _raycast_asm:
     ret
 .hit_y:                 ;  hit at vertical wall
     ; h is total accumulated x increase
-    bit 5,a             ;  1 at bit 5 means lowercase letter (>= 97)
-    jp  nz,.dark_matter_y_wall
+    cp  a,'a'           ;  lowercase means door
+    jp  p,.dark_matter_y_wall
 
     ld  iy,3
     add iy,sp
@@ -336,9 +324,8 @@ _raycast_asm:
 
     ld  bc,(iy+3)       ;  fractional part of x, must be inverted +1 (2's complement)
     ld  a,c
-    ; neg
-    cpl
-    add a,1
+    neg  ; scf, nop
+    ccf
 .hit_y_jumpInLate:
     ld  l,h
     ld  bc,0
@@ -348,35 +335,17 @@ _raycast_asm:
     ld  ix,(iy+15)
     ld  (ix),hl         ;  total change in x
 
-    add hl,hl           ;  *2, or shift left
-    add hl,hl           ;  #2
-    add hl,hl           ;  #3
-    add hl,hl           ;  #4
-    add hl,hl           ;  #5
-    add hl,hl           ;  #6
-    add hl,hl           ;  #7
-    add hl,hl           ;  #8  (8 bits shifted left)
-
-    ld  bc,(iy+9)       ;  dx
-    call __idivu        ;  hl = (total change in x << SHIFT)/(dx),   <- scale factor
     ld  bc,(iy+12)      ;  dy
     call __imulu        ;  hl = total change in y << SHIFT
-    ;  >> SHIFT
-    push hl
-    ld  hl, 2
-    add hl, sp
-    ld  a,(hl)
-    pop hl
-    ld  de,0
-    ld  e,h
-    ld  d,a
+    ld  bc,(iy+9)       ;  dx
+    call __idivu        ;  hl = (total change in x << SHIFT)/(dx),   <- scale factor
 
     ; de now contains total change in y
     ld  ix,(iy+18)
-    ld  (ix),de         ;  total change in y
+    ld  (ix),hl         ;  total change in y
     ld  bc,(iy+6)       ;  y position
-    ld  a,c
-    add a,e
+    ld  a,l
+    add a,c
 
     bit 0,(iy+30)
     jp  z, .hit_keepTexCoord
@@ -439,7 +408,7 @@ _raycast_asm:
     ld  ix,(iy+24)
     ld  (ix),'E'        ;  texture type
 
-    ld  bc,(iy+6)       ;  fractional part of x, must be inverted +1 (2's complement)
+    ld  bc,(iy+6)       ;  fractional part of y, must be inverted +1 (2's complement)
     ld  a,c
     cpl
     add a,129
@@ -451,35 +420,18 @@ _raycast_asm:
     ld  ix,(iy+18)
     ld  (ix),hl         ;  total change in y
 
-    add hl,hl           ;  *2, or shift left
-    add hl,hl           ;  #2
-    add hl,hl           ;  #3
-    add hl,hl           ;  #4
-    add hl,hl           ;  #5
-    add hl,hl           ;  #6
-    add hl,hl           ;  #7
-    add hl,hl           ;  #8  (8 bits shifted left)
-
-    ld  bc,(iy+12)      ;  dy
-    call __idivu        ;  hl = (total change in y << SHIFT)/(dy),   <- scale factor
     ld  bc,(iy+9)       ;  dx
     call __imulu        ;  hl = total change in y << SHIFT
-    ;  >> SHIFT
-    push hl
-    ld  hl, 2
-    add hl, sp
-    ld  a,(hl)
-    pop hl
-    ld  de,0
-    ld  e,h
-    ld  d,a
+    ld  bc,(iy+12)      ;  dy
+    call __idivu        ;  hl = (total change in y << SHIFT)/(dy),   <- scale factor
 
-    ; de now contains total change in x
+
+    ; hl now contains total change in x
     ld  ix,(iy+15)
-    ld  (ix),de         ;  total change in x
+    ld  (ix),hl         ;  total change in x
     ld  bc,(iy+3)       ;  x position
-    ld  a,c
-    add a,e
+    ld  a,l
+    add a,c
     
     bit 0,(iy+30)
     jp  z, .dark_matter_keepTexCoord_x_door
@@ -538,38 +490,21 @@ _raycast_asm:
     adc hl,bc           ;  add carry to h
     ld  h,l
     ld  l,a
+
     ld  ix,(iy+15)
     ld  (ix),hl         ;  total change in x
 
-    add hl,hl           ;  *2, or shift left
-    add hl,hl           ;  #2
-    add hl,hl           ;  #3
-    add hl,hl           ;  #4
-    add hl,hl           ;  #5
-    add hl,hl           ;  #6
-    add hl,hl           ;  #7
-    add hl,hl           ;  #8  (8 bits shifted left)
-
-    ld  bc,(iy+9)       ;  dx
-    call __idivu        ;  hl = (total change in x << SHIFT)/(dx),   <- scale factor
     ld  bc,(iy+12)      ;  dy
     call __imulu        ;  hl = total change in y << SHIFT
-    ;  >> SHIFT
-    push hl
-    ld  hl, 2
-    add hl, sp
-    ld  a,(hl)
-    pop hl
-    ld  de,0
-    ld  e,h
-    ld  d,a
+    ld  bc,(iy+9)       ;  dx
+    call __idivu        ;  hl = (total change in x << SHIFT)/(dx),   <- scale factor
 
-    ; de now contains total change in y
+    ; hl now contains total change in y
     ld  ix,(iy+18)
-    ld  (ix),de         ;  total change in y
+    ld  (ix),hl         ;  total change in y
     ld  bc,(iy+6)       ;  y position
-    ld  a,c
-    add a,e
+    ld  a,l
+    add a,c
 
     bit 0,(iy+30)
     jp  z, .dark_matter_keepTexCoord_y_wall
@@ -627,11 +562,14 @@ _raycast_asm:
     add hl,de           ;  hl += y
     jp  .init_D_done
 
-.dy_is_one:             ;  means that dx is 0, can skip
+.dy_is_one:             ;  means that dy is 0, can skip
     ld  de,0
     ld  e,a             ;  a stores x
     add hl,de           ;  hl += x
     jp  .init_D_done
+
+
+
 
     extern __idivs
     extern __imuls

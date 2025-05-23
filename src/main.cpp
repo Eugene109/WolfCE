@@ -116,7 +116,7 @@ int main(void) {
         gfx_End();
         return -1;
     }
-    const uint8_t *textures[3] = {&(brick_wall->data[0]), &(portrait->data[0]), &(door_gray->data[0])};
+    const uint8_t *textures[3] = {textures_appvar[2], textures_appvar[6], textures_appvar[0]};
 
     // render buffers
     int dists[NUM_RAYS] = {0};

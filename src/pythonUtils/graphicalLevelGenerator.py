@@ -220,14 +220,16 @@ def exportFile(*args):
                     row.append('5')
                 elif(levelMapArr[x][y]['style'][:-7] == 'Empty' and levelMapArr[x][y+1]['style'][:-7] == 'Door' ):
                     row.append('7')
+                elif(levelMapArr[x][y]['style'][:-7] == 'Door' or levelMapArr[x][y+1]['style'][:-7] == 'Door'):
+                    row.append('*')
                 else:
                     row.append(chr(
-                                ord('A')+
+                                ord('(')+
                                    (max(
                                        styleToIndex(levelMapArr[x][y]['style']),
                                         styleToIndex(levelMapArr[x][y+1]['style'])
                                         )
-                                        -2)*2
+                                        )*2
                                         )
                                         )
             else:
@@ -246,6 +248,8 @@ def exportFile(*args):
                     row.append('1')
                 elif(levelMapArr[x][y]['style'][:-7] == 'Door' and levelMapArr[x+1][y]['style'][:-7] == 'Empty' ):
                     row.append('3')
+                elif(levelMapArr[x][y]['style'][:-7] == 'Door' or levelMapArr[x+1][y]['style'][:-7] == 'Door' ):
+                    row.append('+')
                 else:
                     # if(levelMapArr[x][y]['style'][:-7] == 'Brick' or levelMapArr[x+1][y]['style'][:-7] == 'Brick'):
                     #     row.append('B') # y_lines brick is B
@@ -254,12 +258,12 @@ def exportFile(*args):
                     # elif(levelMapArr[x][y]['style'][:-7] == 'Rock' or levelMapArr[x+1][y]['style'][:-7] == 'Rock'):
                     #     row.append('F') # y_lines portrait is D
                     row.append(chr(
-                                ord('B')+
+                                ord(')')+
                                    (max(
                                        styleToIndex(levelMapArr[x][y]['style']),
                                         styleToIndex(levelMapArr[x+1][y]['style'])
                                         )
-                                        -2)*2
+                                        )*2
                                         )
                                         )
             else:
@@ -316,15 +320,20 @@ app.rowconfigure(0, weight=1)
 frame.grid(column=0, row=0, sticky=(N, W, E, S))
 
 spaceTypes = {'Empty' : 'white',
+              #0:()    1:*+
               'Door' : 'black',
-              #AB                         CD                         EF
+              #2:,-                       3:./                       4:01
               'Grey Brick 1' : 'gray87', 'Grey Brick 2' : 'gray69', 'Grey Brick 3' : 'gray42',
-              #GH                                IJ                                KL
-              'Grey Brick Flag' : 'SlateGray2', 'Grey Brick Rick' : 'SlateGray3', 'Grey Brick Sign' : 'SlateGray4',
-              #MN                       OP
+              #5:23                              6:45                              7:67                               8:89
+              'Grey Brick Flag' : 'SlateGray1', 'Grey Brick Rick' : 'SlateGray2', 'Grey Brick Eagle' : 'SlateGray3', 'Grey Brick Sign' : 'SlateGray4',
+              #9::;                     10:<=
               'Blue Brick 1' : 'blue', 'Blue Brick2' : 'navy',
-              #QR                      ST
+              #11:>?                   12:@A
               'Cell' : 'blue violet', 'Cell Skeleton' : 'dark violet',
+              #13:BC              14:DE                    15:FG                   16:HI
+              'Wood' : 'red', 'Wood Eagle' : 'brown2', 'Wood Rick' : 'brown3', 'Wood Cross' : 'brown4',
+              #JK
+            #   '':'',
               }
 
 myStyle = ttk.Style()

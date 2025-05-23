@@ -1,0 +1,15 @@
+In order to negate x,
+- the fractional part of X is not negated
+- there is no inc bc for the y_walls divs
+- inc iy; inc ix   becomes   dec iy; dec ix
+- hit x is the SAME
+- hit y is changed, fractional part of x is not negated
+
+
+to negate fractional component, use
+    neg
+    ccf
+to keep the same, use
+    scf
+    nop
+    ccf

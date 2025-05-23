@@ -29,21 +29,21 @@ _raycast_q1_xy:
     ld  hl,0
 
     ; hl += dy*x
-    ld  de,(iy+3)       ;  fractional part of x, no need to take 2's complement, flipped across y axis from q1
-    ld  a,e
+    ld  a,(iy+3)        ;  fractional part of x, no need to take 2's complement, flipped across y axis from q1    ; ld  a,e
     neg ; nop
 
-    ld  bc,(iy+12)      ;  dy
-    bit 0,b
+    ld  de,(iy+12)      ;  dy
+    bit 0,d
     jp  nz,.dy_is_one
-    ld  b,a
-    mlt bc              ;  dy*x << SHIFT
-    ld  c,b
-    ld  b,0
-    add hl,bc           ;  hl += dy*x
+    ld  d,a
+    mlt de              ;  dy*x << SHIFT
+    ld  e,d
+    ld  d,0
+    add hl,de           ;  hl += dy*x
     ; hl += dx*y
-    ld  de,(iy+6)       ;  fractional part of y, keep same
+    ld  de,(iy+6)       ;  fractional part of y, 
     ld  a,e
+    nop  ; keep same
     ld  bc,(iy+9)       ;  dx
     bit 0,b
     jp  nz,.dx_is_one
@@ -105,6 +105,7 @@ _raycast_q1_xy:
     bit 6,a
     jp  nz,.hit_x
     add ix,bc           ;  + 8 (go up one row)
+    inc l               ;  go up
     
     add iy,de           ;  + 9 (go up one row)
     ld  a,(iy)          ;  check y-aligned walls
@@ -114,7 +115,6 @@ _raycast_q1_xy:
     inc ix
     inc iy
     inc h               ;  increment x, go sideways
-    inc l               ;  go up
     exx
     jp  .loop
 
@@ -143,8 +143,7 @@ _raycast_q1_xy:
 
     ld  bc,(iy+6)       ;  fractional part of y, must be inverted +1 (2's complement)
     ld  a,c
-    cpl
-    inc a
+    neg ; nop
     ld  h,l             ;  total increase in y grid lines
     ld  l,a
     ld  ix,(iy+18)
@@ -180,7 +179,7 @@ _raycast_q1_xy:
 
     ld  bc,(iy+3)       ;  fractional part of x, must be kept
     ld  a,c
-    neg ; neg
+    neg ; nop
 
     ld  l,a
     ld  ix,(iy+15)

@@ -39,12 +39,28 @@ palettes:
       - zombieman/zombiemanD2.png
       - zombieman/zombiemanD3.png
       - zombieman/zombiemanD4.png
-      - pistol_anim/pistol_1.png
-      - pistol_anim/pistol_2.png
-      - pistol_anim/pistol_4.png
-      - pistol_anim/pistol_5.png
-      - pistol_anim/pistol_7.png
-      - pistol_anim/pistol_8.png
+      # - pistol_anim/pistol_1.png
+      # - pistol_anim/pistol_2.png
+      # - pistol_anim/pistol_4.png
+      # - pistol_anim/pistol_5.png
+      # - pistol_anim/pistol_7.png
+      # - pistol_anim/pistol_8.png
+      - textures/t0.png
+      - textures/t1.png
+      - textures/t2.png
+      - textures/t3.png
+      - textures/t4.png
+      - textures/t5.png
+      - textures/t6.png
+      - textures/t7.png
+      - textures/t8.png
+      - textures/t9.png
+      - textures/t10.png
+      - textures/t11.png
+      - textures/t12.png
+      - textures/t13.png
+      - textures/t14.png
+      - textures/t15.png
 
 converts:
   - name: sprites
@@ -67,10 +83,24 @@ converts:
     transparent-color-index: 1
     flip-y: true
     rotate: 270
+    width-and-height: false
     images:
-      - textures/brick_wall.png
-      - textures/portrait.png
-      - textures/door_gray.png
+      - textures/t0.png
+      - textures/t1.png
+      - textures/t2.png
+      - textures/t3.png
+      - textures/t4.png
+      - textures/t5.png
+      - textures/t6.png
+      # - textures/t7.png
+      # - textures/t8.png
+      # - textures/t9.png
+      # - textures/t10.png
+      # - textures/t11.png
+      # - textures/t12.png
+      # - textures/t13.png
+      # - textures/t14.png
+      # - textures/t15.png
 
   - name: HUDImages
     palette: global_palette
